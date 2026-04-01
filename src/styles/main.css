@@ -1,0 +1,194 @@
+/* ═══════════════════════════════════════════════════════
+   MAIN – Global styles, launcher, start overlay
+   ═══════════════════════════════════════════════════════ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+canvas { display: block; width: 100vw; height: 100vh; }
+
+/* ── Project Launcher ─────────────────── */
+
+#launcher {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #000;
+  z-index: 20;
+  font-family: 'Courier New', monospace;
+}
+
+.launcher-inner {
+  width: 440px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.launcher-header {
+  text-align: center;
+}
+.launcher-logo {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #0f0;
+  letter-spacing: 0.2em;
+  text-shadow: 0 0 20px #0f04, 0 0 60px #0f02;
+}
+.launcher-sub {
+  font-size: 0.7rem;
+  color: #0a0;
+  letter-spacing: 0.3em;
+  margin-top: 4px;
+}
+
+.launcher-actions {
+  display: flex;
+  gap: 8px;
+}
+.launcher-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #111;
+  border: 1px solid #333;
+  color: #aaa;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.launcher-btn:hover {
+  background: #1a1a1a;
+  border-color: #555;
+  color: #fff;
+}
+.launcher-btn.primary {
+  border-color: #0a0;
+  color: #0f0;
+}
+.launcher-btn.primary:hover {
+  background: #0a01;
+  border-color: #0f0;
+}
+.launcher-btn .btn-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.launcher-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #444;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+.launcher-divider::before,
+.launcher-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #333;
+}
+
+.launcher-list {
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.launcher-project {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  background: #111;
+  border: 1px solid #222;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.launcher-project:hover {
+  background: #1a1a1a;
+  border-color: #0a0;
+}
+.project-info {
+  flex: 1;
+  min-width: 0;
+}
+.project-name {
+  color: #ddd;
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.project-date {
+  color: #555;
+  font-size: 9px;
+  margin-top: 2px;
+}
+.project-actions {
+  display: flex;
+  gap: 4px;
+  margin-left: 8px;
+}
+.project-actions button {
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: 1px solid #333;
+  color: #888;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.project-actions .project-open:hover {
+  border-color: #0f0;
+  color: #0f0;
+}
+.project-actions .project-delete:hover {
+  border-color: #f44;
+  color: #f44;
+}
+
+.launcher-empty {
+  text-align: center;
+  color: #444;
+  padding: 24px;
+  font-size: 11px;
+}
+
+.launcher-footer {
+  text-align: center;
+  color: #333;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+}
+
+/* ── Start overlay (audio click) ──────── */
+
+#start-overlay {
+  position: fixed; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  background: #000; color: #0f0; font-family: monospace; font-size: 1.5rem;
+  cursor: pointer; z-index: 15;
+  flex-direction: column; gap: 1rem;
+}
+#start-overlay .subtitle { font-size: 0.8rem; color: #0a0; }
+
+/* ── Text/scroller canvas ─────────────── */
+
+#text-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 2;
+}

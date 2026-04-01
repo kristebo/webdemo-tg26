@@ -1,0 +1,296 @@
+/* ═══════════════════════════════════════════════════════
+   EDITOR STYLES — IDE-like editor for demoscene tool
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Container ─────────────────────────── */
+
+#editor-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45vh;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  background: #111;
+  border-top: 2px solid #0f0;
+  box-shadow: 0 -4px 20px rgba(0, 255, 0, 0.1);
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  color: #ccc;
+}
+#editor-container.visible { display: flex; }
+
+#editor-hint {
+  position: fixed;
+  bottom: 8px;
+  right: 8px;
+  background: #000a;
+  color: #0f08;
+  font-family: monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  z-index: 99;
+  pointer-events: none;
+}
+
+/* ── Tabs ──────────────────────────────── */
+
+#editor-tabs {
+  display: flex;
+  background: #0a0a0a;
+  border-bottom: 1px solid #333;
+}
+#editor-tabs button {
+  background: none;
+  border: none;
+  color: #888;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  padding: 6px 16px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+#editor-tabs button:hover { color: #ccc; }
+#editor-tabs button.active { color: #0f0; border-bottom-color: #0f0; }
+#editor-tabs .tab-spacer { flex: 1; }
+#editor-tabs .close-btn { margin-left: 4px; color: #666; }
+#editor-tabs .close-btn:hover { color: #f00; }
+
+#editor-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+#editor-content > div { flex: 1; overflow: hidden; }
+
+/* ── Timeline editor ──────────────────── */
+
+.timeline-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.te-toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.te-toolbar button {
+  background: #222;
+  color: #aaa;
+  border: 1px solid #444;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 10px;
+}
+.te-toolbar button:hover { background: #333; }
+.te-toolbar .te-time, .te-toolbar .te-beat, .te-toolbar .te-bpm {
+  color: #0f0;
+  font-size: 10px;
+  padding: 0 4px;
+}
+.te-toolbar .te-spacer { flex: 1; }
+.te-toolbar .te-loop-label {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: #888;
+  font-size: 10px;
+}
+
+.te-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.te-canvas-wrap {
+  flex: 1;
+  position: relative;
+  min-height: 100px;
+}
+.te-canvas-wrap canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.te-props {
+  padding: 6px 8px;
+  background: #1a1a1a;
+  border-top: 1px solid #333;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  max-height: 100px;
+  overflow-y: auto;
+}
+.te-props label { color: #888; font-size: 10px; }
+.te-props input, .te-props select {
+  background: #222;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 2px 4px;
+  font-family: inherit;
+  font-size: 11px;
+  width: 60px;
+}
+.te-props input[type="text"] { width: 120px; }
+.te-props input[type="color"] { width: 40px; height: 20px; padding: 0; }
+
+/* ── Shader editor ────────────────────── */
+
+.shader-editor {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.se-toolbar {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: #1a1a1a;
+  border-bottom: 1px solid #333;
+  align-items: center;
+}
+.se-toolbar select, .se-toolbar button {
+  background: #222;
+  color: #aaa;
+  border: 1px solid #444;
+  padding: 3px 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 10px;
+}
+.se-toolbar select:hover, .se-toolbar button:hover { background: #333; }
+.se-toolbar .se-status { color: #0f0; font-size: 10px; margin-left: 8px; }
+
+.se-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+.se-code-wrap {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.se-code {
+  flex: 1;
+  background: #0a0a0a;
+  color: #ddd;
+  border: none;
+  padding: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  resize: none;
+  outline: none;
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+}
+.se-error {
+  display: none;
+  background: #300;
+  color: #f88;
+  padding: 6px 8px;
+  font-size: 10px;
+  max-height: 60px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.se-params {
+  width: 200px;
+  background: #0d0d0d;
+  border-left: 1px solid #333;
+  overflow-y: auto;
+  padding: 4px;
+}
+.se-params-title {
+  font-size: 9px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 4px 8px;
+}
+.se-param-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+}
+.se-param-row label {
+  font-size: 9px;
+  color: #888;
+}
+.se-slider-wrap {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.se-slider-wrap input[type="range"] {
+  flex: 1;
+  height: 4px;
+  accent-color: #0f0;
+}
+.se-slider-wrap input[type="number"] {
+  width: 50px;
+  background: #222;
+  color: #fff;
+  border: 1px solid #444;
+  font-family: inherit;
+  font-size: 10px;
+  padding: 1px 3px;
+}
+.se-param-row input[type="color"] {
+  width: 100%;
+  height: 20px;
+  border: 1px solid #444;
+  padding: 0;
+  cursor: pointer;
+}
+.se-param-row input[type="checkbox"] {
+  width: auto;
+}
+
+/* ── Debug panel ──────────────────────── */
+
+.debug-panel {
+  display: none;
+  padding: 8px;
+}
+.dp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.dp-title { color: #666; font-size: 10px; text-transform: uppercase; }
+.dp-fps { color: #0f0; font-size: 14px; font-weight: bold; }
+.dp-body {
+  display: flex;
+  gap: 16px;
+}
+.dp-fft {
+  border: 1px solid #333;
+  background: #000;
+}
+.dp-uniforms {
+  font-size: 10px;
+  color: #888;
+  line-height: 1.6;
+}
+.dp-uniforms div { white-space: nowrap; }

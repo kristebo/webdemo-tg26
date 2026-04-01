@@ -1,0 +1,62 @@
+/* ═══════════════════════════════════════════════════════
+   DEV TOOLS – Container, tabs, hint
+   ═══════════════════════════════════════════════════════ */
+
+#devtools-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 45vh;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  background: #111;
+  border-top: 2px solid #0f0;
+  box-shadow: 0 -4px 20px rgba(0, 255, 0, 0.1);
+}
+#devtools-container.visible {
+  display: flex;
+}
+#devtools-tabs {
+  display: flex;
+  background: #0a0a0a;
+  border-bottom: 1px solid #333;
+}
+#devtools-tabs button {
+  background: none;
+  border: none;
+  color: #888;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  padding: 6px 16px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+#devtools-tabs button:hover { color: #ccc; }
+#devtools-tabs button.active {
+  color: #0f0;
+  border-bottom-color: #0f0;
+}
+#devtools-tabs .close-btn {
+  margin-left: auto;
+  color: #666;
+}
+#devtools-tabs .close-btn:hover { color: #f00; }
+#devtools-content {
+  flex: 1;
+  overflow: hidden;
+}
+#devtools-hint {
+  position: fixed;
+  bottom: 8px;
+  right: 8px;
+  background: #000a;
+  color: #0f08;
+  font-family: monospace;
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  z-index: 99;
+  pointer-events: none;
+}
