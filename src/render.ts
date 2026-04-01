@@ -1,5 +1,5 @@
-import vertexSrc from './shaders/vertex.glsl';
-import fragmentSrc from './shaders/fragment.glsl';
+import vertexSrc from './shaders/vertex.glsl?raw';
+import fragmentSrc from './shaders/fragment.glsl?raw';
 import type { SyncData } from './audio';
 import { getSceneWeights } from './sequence';
 

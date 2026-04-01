@@ -8,12 +8,12 @@ import type { Timeline } from '../core/timeline';
 import { parseUniforms } from '../core/uniform-parser';
 
 // ── GLSL library snippets (shared across all scenes) ──
-import libCommon from '../shaders/lib/common.glsl';
-import libNoise from '../shaders/lib/noise.glsl';
-import libPalette from '../shaders/lib/palette.glsl';
+import libCommon from '../shaders/lib/common.glsl?raw';
+import libNoise from '../shaders/lib/noise.glsl?raw';
+import libPalette from '../shaders/lib/palette.glsl?raw';
 
-import vertexSrc from '../shaders/vertex.glsl';
-import postFxSrc from '../shaders/post/postfx.glsl';
+import vertexSrc from '../shaders/vertex.glsl?raw';
+import postFxSrc from '../shaders/post/postfx.glsl?raw';
 
 // ── Scene shader interface ────────────────────────────
 

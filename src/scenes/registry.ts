@@ -7,11 +7,11 @@ import type { Renderer } from '../renderer/renderer';
 import type { Timeline } from '../core/timeline';
 
 // Import scene shaders
-import plasmaShader from '../shaders/scenes/plasma.glsl';
-import tunnelShader from '../shaders/scenes/tunnel.glsl';
-import metaballsShader from '../shaders/scenes/metaballs.glsl';
-import cloudsShader from '../shaders/scenes/clouds.glsl';
-import prismShader from '../shaders/scenes/prism.glsl';
+import plasmaShader from '../shaders/scenes/plasma.glsl?raw';
+import tunnelShader from '../shaders/scenes/tunnel.glsl?raw';
+import metaballsShader from '../shaders/scenes/metaballs.glsl?raw';
+import cloudsShader from '../shaders/scenes/clouds.glsl?raw';
+import prismShader from '../shaders/scenes/prism.glsl?raw';
 
 export interface SceneEntry {
   name: string;
